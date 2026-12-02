@@ -1,0 +1,84 @@
+name: Bump casks
+
+# Checks every cask in Casks/ for a newer upstream release (brew livecheck)
+# and, when there is one, bumps version and sha256, audits, and pushes.
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths: [.github/workflows/bump-casks.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-casks
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: macos-latest
+    env:
+      HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      HOMEBREW_NO_ANALYTICS: 1
+    steps:
+      - name: Set up Homebrew and the tap
+        run: |
+          brew update
+          brew tap salutgeek/tap
+          brew trust salutgeek/tap
+
+      - name: Bump outdated casks
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          export HOMEBREW_NO_AUTO_UPDATE=1
+
+          tap="salutgeek/tap"
+          dir="$(brew --repo "$tap")"
+          git -C "$dir" remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git -C "$dir" config user.name "github-actions[bot]"
+          git -C "$dir" config user.email "41898783+github-actions[bot]@users.noreply.github.com"
+
+          failed=0
+          for file in "$dir"/Casks/*.rb; do
+            cask="$tap/$(basename "$file" .rb)"
+
+            if ! json="$(brew livecheck --cask --json --quiet "$cask")" || ! jq -e '.[0].version' <<<"$json" >/dev/null; then
+              echo "::error::livecheck failed for $cask: $json"
+              failed=1
+              continue
+            fi
+
+            current="$(jq -r '.[0].version.current' <<<"$json")"
+            latest="$(jq -r '.[0].version.latest' <<<"$json")"
+            if [[ "$(jq -r '.[0].version.outdated' <<<"$json")" != "true" ]]; then
+              echo "$cask is up to date ($current)"
+              continue
+            fi
+
+            echo "Bumping $cask: $current -> $latest"
+            before="$(git -C "$dir" rev-parse HEAD)"
+            # bump-cask-pr's own audit always fails on GitHub pre-releases, so skip it
+            # and run the audit ourselves without that one check.
+            if brew bump-cask-pr --no-audit --write-only --commit --version "$latest" "$cask" \
+              && brew audit --cask --online --except github_prerelease_version "$cask"; then
+              echo "::notice::Bumped $cask from $current to $latest"
+            else
+              echo "::error::Could not bump $cask to $latest; leaving it at $current"
+              git -C "$dir" reset --hard "$before"
+              failed=1
+            fi
+          done
+
+          if [[ "$(git -C "$dir" rev-parse HEAD)" != "$(git -C "$dir" rev-parse origin/main)" ]]; then
+            git -C "$dir" push origin HEAD:main
+          else
+            echo "Nothing to push"
+          fi
+
+          exit "$failed"
