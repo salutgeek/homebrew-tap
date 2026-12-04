@@ -1,9 +1,9 @@
 cask "vsrustium" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.148.0.1-insider"
-  sha256 arm:   "7c7d7da8ed99bb928b502321d920523a579148615aea67630a2d93e2c7311371",
-         intel: "eefddbf90de7339349c91d72c744c3e0646a0ef081315f82b80cf2b83c7f99d7"
+  version "1.148.0.2-insider"
+  sha256 arm:   "c658862f8f87fb31fb75494022ff8afba8b7ab39c9920652da692746d327a31a",
+         intel: "b8cdc7bcd148c4c1439c11b46067936ef789efc5f3fa637e5ad6ece1ec4a6807"
 
   url "https://github.com/rokartur/vsrustium/releases/download/v#{version}/VSRustium-#{version}-darwin-#{arch}.zip"
   name "VSRustium"
