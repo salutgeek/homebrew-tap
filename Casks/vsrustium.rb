@@ -10,10 +10,25 @@ cask "vsrustium" do
   desc "VS Code, rebuilt in Rust"
   homepage "https://github.com/rokartur/vsrustium"
 
+  # Upstream publishes per-platform releases (e.g. a Windows-only one), so only
+  # count a release once both macOS zips are attached to it.
   livecheck do
     url :url
-    strategy :git
     regex(/^v?(\d+(?:\.\d+)+-insider)$/i)
+    strategy :github_releases do |json, regex|
+      arches = %w[arm64 x64]
+      json.filter_map do |release|
+        next if release["draft"]
+
+        version = release["tag_name"]&.[](regex, 1)
+        next if version.blank?
+
+        assets = release["assets"]&.map { |asset| asset["name"] } || []
+        next unless arches.all? { |arch| assets.include?("VSRustium-#{version}-darwin-#{arch}.zip") }
+
+        version
+      end
+    end
   end
 
   depends_on macos: :ventura
