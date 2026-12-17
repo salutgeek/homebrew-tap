@@ -63,10 +63,9 @@ jobs:
 
             echo "Bumping $cask: $current -> $latest"
             before="$(git -C "$dir" rev-parse HEAD)"
-            # bump-cask-pr's own audit always fails on GitHub pre-releases, so skip it
-            # and run the audit ourselves without that one check.
+            # Commit first, then audit separately so a failed audit can be rolled back.
             if brew bump-cask-pr --no-audit --write-only --commit --version "$latest" "$cask" \
-              && brew audit --cask --online --except github_prerelease_version "$cask"; then
+              && brew audit --cask --online "$cask"; then
               echo "::notice::Bumped $cask from $current to $latest"
             else
               echo "::error::Could not bump $cask to $latest; leaving it at $current"
