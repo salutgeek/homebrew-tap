@@ -1,9 +1,9 @@
 cask "rscode" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.151.0.3"
-  sha256 arm:   "330f4b5f87783bfe45c67f1d2613dea91facc72f18aa24d4611ddfffb3323184",
-         intel: "810ff2651e70a7da054b8bc93ba5510cb8d1a0ddf5ad4a047fe98970a5533434"
+  version "1.151.0.4"
+  sha256 arm:   "7f093ca55309f7a580dd183bdca15a8efb918dfe1631d8b0366bcb8299950ea3",
+         intel: "1d4932d29a0447a3098ff0a167890a2b1a761efb52d25ed26ddfa813cc4ac629"
 
   url "https://github.com/rokartur/rscode/releases/download/v#{version}/RSCode-#{version}-darwin-#{arch}.zip"
   name "RSCode"
