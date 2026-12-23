@@ -1,6 +1,6 @@
 cask "zed-dev" do
-  version "2026.12.23.4"
-  sha256 "ab6519b50ba1f53e6eae0e129a9e34865a63dbb8ef6fed89703b5e94ed5ed991"
+  version "2026.12.23.5"
+  sha256 "668551895c6d9f104edaec7d07fc7828e6f520f8274b4ae8d4d04615665e349f"
 
   url "https://github.com/salutgeek/zed/releases/download/zed-dev-#{version}/Zed-Dev-#{version}-arm64.zip"
   name "Zed Dev"
