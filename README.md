@@ -4,11 +4,12 @@ A personal [Homebrew](https://brew.sh) tap for macOS apps that are not in the of
 
 ## Casks
 
-The tap currently holds one cask.
+The tap currently holds two casks.
 
 | Cask | App | Description |
 |---|---|---|
 | [`rscode`](#rscode) | [RSCode](https://rscode.app) | Visual Studio Code, rebuilt in Rust |
+| [`zed-dev`](#zed-dev) | [Zed Dev](https://github.com/salutgeek/zed) | Unofficial build of the Zed editor with easier-to-read agent chats |
 
 ## RSCode
 
@@ -126,6 +127,46 @@ The plan is to submit `rscode` to the official homebrew/cask repository, so that
 It already meets the other requirements: stable releases, notability (well over 75 GitHub stars), and an app signed with a Developer ID and notarized by Apple.
 
 Once it is accepted, existing installs from this tap move over to the official cask automatically.
+
+## Zed Dev
+
+An unofficial build of the [Zed](https://zed.dev) editor from my fork, [salutgeek/zed](https://github.com/salutgeek/zed). It makes long agent chats easier to read: steps fold together, your question stays pinned at the top, and links show their address. The [fork's README](https://github.com/salutgeek/zed#readme) lists the settings. Requires macOS 12 Monterey or later on Apple silicon.
+
+### Install
+
+```sh
+brew install --cask salutgeek/tap/zed-dev
+```
+
+This installs `Zed Dev.app` into `/Applications`, next to the official Zed if you have it, and adds a `zed-dev` command to your PATH. To open the current folder from a terminal:
+
+```sh
+zed-dev .
+```
+
+### First launch
+
+Zed Dev is not signed by an Apple developer account, so macOS blocks it the first time. Try to open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**. macOS may ask again after an upgrade.
+
+### Upgrade
+
+```sh
+brew upgrade --cask zed-dev
+```
+
+New builds are published on Mondays when there is new code, and reach this tap within about 6 hours. The app does not update itself.
+
+### Uninstall
+
+```sh
+brew uninstall --cask zed-dev
+```
+
+Zed Dev shares its settings and extensions with the official Zed, so they are kept, even with `--zap`. That option only removes Zed Dev's own data, such as its open windows and caches.
+
+### Notes
+
+- Not made or supported by Zed Industries, so please do not report problems with this build to Zed.
 
 ## Maintainers
 
