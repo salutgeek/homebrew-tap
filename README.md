@@ -38,7 +38,7 @@ Zed Dev is not signed by an Apple developer account, so macOS blocks it the firs
 brew upgrade --cask zed-dev
 ```
 
-New builds are published on Mondays when there is new code, and reach this tap within about 6 hours. The app does not update itself.
+New builds are published by hand, with no fixed schedule, and reach this tap within about 6 hours. The app does not update itself.
 
 ### Uninstall
 
