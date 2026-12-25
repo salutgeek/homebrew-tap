@@ -3,13 +3,15 @@ name: Bump casks
 # Checks every cask in Casks/ for a newer upstream release (brew livecheck)
 # and, when there is one, bumps version and sha256, audits, and pushes.
 
+# Paused: nothing starts this workflow automatically. To resume, uncomment
+# the schedule and push triggers.
 on:
-  schedule:
-    - cron: "23 */6 * * *"   # every 6 hours
   workflow_dispatch:          # "Run workflow" button in the Actions tab
-  push:
-    branches: [main]
-    paths: [.github/workflows/bump-casks.yml]
+  # schedule:
+  #   - cron: "23 */6 * * *"   # every 6 hours
+  # push:
+  #   branches: [main]
+  #   paths: [.github/workflows/bump-casks.yml]
 
 permissions:
   contents: write

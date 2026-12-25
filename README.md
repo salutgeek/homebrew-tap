@@ -38,7 +38,7 @@ Zed Dev is not signed by an Apple developer account, so macOS blocks it the firs
 brew upgrade --cask zed-dev
 ```
 
-New builds are published by hand, with no fixed schedule, and reach this tap within about 6 hours. The app does not update itself.
+New builds are published by hand, with no fixed schedule, and reach this tap when the cask is updated. The app does not update itself.
 
 ### Uninstall
 
@@ -56,11 +56,11 @@ Zed Dev shares its settings and extensions with the official Zed, so they are ke
 
 ### Updating a cask
 
-Updates are automatic. The [Bump casks](.github/workflows/bump-casks.yml) workflow runs every 6 hours. For each cask in `Casks/` it checks upstream with `brew livecheck`, and when there is a newer release it updates `version` and `sha256`, audits the cask and pushes a commit such as `zed-dev 2026.12.28`. Users then get it with `brew upgrade`.
+Automatic updates are paused: the [Bump casks](.github/workflows/bump-casks.yml) workflow has no active schedule and only runs when started by hand. To resume them, uncomment the `schedule` and `push` triggers in that file. For each cask in `Casks/` it checks upstream with `brew livecheck`, and when there is a newer release it updates `version` and `sha256`, audits the cask and pushes a commit such as `zed-dev 2026.12.28`. Users then get it with `brew upgrade`.
 
-To run it right away, open the **Actions** tab, pick **Bump casks** and click **Run workflow**. A failed run means a bump could not be made or audited, and the cask stays on its previous version. A common cause is an upstream tag whose release files are not uploaded yet; the next run retries.
+To run it, open the **Actions** tab, pick **Bump casks** and click **Run workflow** (click **Enable workflow** first if it is disabled). A failed run means a bump could not be made or audited, and the cask stays on its previous version. A common cause is an upstream tag whose release files are not uploaded yet; run it again later.
 
-GitHub disables scheduled workflows in a public repository after 60 days without activity in it, for example when upstream publishes no release for that long. Bumps then stop. To turn it back on, open the **Actions** tab, pick **Bump casks** and click **Enable workflow**.
+When the schedule is active, GitHub disables scheduled workflows in a public repository after 60 days without activity in it, for example when upstream publishes no release for that long. Bumps then stop. To turn it back on, open the **Actions** tab, pick **Bump casks** and click **Enable workflow**.
 
 To bump by hand instead, run these from the tap Homebrew cloned. Check the newest version:
 
